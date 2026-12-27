@@ -39,8 +39,10 @@ public abstract class GameObject {
 	// Returns the first component of this object (in the order in which the components were
 	// added) that is an instance of the given type, or null if there is no such component
 	public <T extends IComponent> T getComponent(Class<T> type) {
-		if(!components.isEmpty()) {
-			return type.cast(components.get(0));
+		for (IComponent component : components) {
+			if (type.isInstance(component)) {
+				return type.cast(component);
+			}
 		}
 		return null;
 	}
