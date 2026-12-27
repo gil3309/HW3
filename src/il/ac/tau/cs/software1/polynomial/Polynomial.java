@@ -60,6 +60,9 @@ public class Polynomial {
 	 * @pre: n >= 0
 	 */
 	public void setCoefficient(int n, double c) {
+		if (n >= coefficients.length && c == 0) {
+			return;
+		}
 		if(n >= coefficients.length) {
 			double[] newCoefficients = new double[n + 1];
 			for(int i = 0; i < coefficients.length; i++) {
@@ -76,7 +79,7 @@ public class Polynomial {
 	 * @post: this polynomial and the given polynomial are not changed
 	 */
 	public Polynomial adds(Polynomial polynomial) {
-		double[] sumCoefficients = new double[Math.max(this.getDegree() + 1, polynomial.getDegree()) + 1];
+		double[] sumCoefficients = new double[Math.max(this.getDegree(), polynomial.getDegree()) + 1];
 		for(int i = 0; i < sumCoefficients.length; i++) {
 			sumCoefficients[i] = this.getCoefficient(i) + polynomial.getCoefficient(i);
 		}
@@ -115,7 +118,10 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial getFirstDerivation() {
-		double[] firstDerivationCoefficients = new double[Math.max(0, this.getDegree())];
+		if(this.getDegree() == 0) {
+			return new Polynomial();
+		}
+		double[] firstDerivationCoefficients = new double[this.getDegree()];
 		for(int i = 1; i <= this.getDegree(); i++) {
 			firstDerivationCoefficients[i - 1] = i * this.getCoefficient(i);
 		}
