@@ -1,0 +1,6 @@
+test/il/ac/tau/cs/software1/pacman/PacmanComponentsTest.java
+test/il/ac/tau/cs/software1/collections/CollectionsExerciseTest.java
+test/il/ac/tau/cs/software1/riddle/RiddlesTest.java
+test/il/ac/tau/cs/software1/core/GameObjectTest.java
+test/il/ac/tau/cs/software1/core/GameObjectsTest.java
+test/il/ac/tau/cs/software1/polynomial/PolynomialTest.java

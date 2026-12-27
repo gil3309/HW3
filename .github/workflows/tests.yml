@@ -12,7 +12,7 @@ permissions:
   contents: read
 
 env:
-  MAVEN_CENTRAL: https://repo1.maven.org/maven2
+  MAVEN_CENTRAL: https://repo.maven.apache.org/maven2
   JUNIT_VERSION: 1.11.4
   LWJGL_VERSION: 3.3.6
 
