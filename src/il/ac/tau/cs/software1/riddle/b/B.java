@@ -42,7 +42,7 @@ public class B {
 	}
 	
 	private void methodE() {
-		System.out.println(s3); //
+		System.out.println(s3);
 	}
 
 }
